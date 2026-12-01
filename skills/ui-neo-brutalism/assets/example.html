@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neo-Brutalism UI example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="neo-brutalism.css">
+</head>
+<body>
+<main class="nb-page">
+  <header>
+    <span class="nb-pill">My toolbox</span>
+    <h1 class="nb-h1"><span style="animation-delay:.1s">Things I</span> <mark><span style="animation-delay:.2s">made</span></mark> <span style="animation-delay:.25s">and</span> <mark class="b"><span style="animation-delay:.3s">shared</span></mark></h1>
+    <p class="nb-lead">One short sentence about what this site collects.</p>
+  </header>
+  <div class="nb-ctl">
+    <button class="nb-tab" role="tab" aria-selected="true">All</button>
+    <button class="nb-tab" role="tab" aria-selected="false">Tools</button>
+    <button class="nb-tab" role="tab" aria-selected="false">Notes</button>
+    <input type="search" placeholder="Search" aria-label="Search">
+  </div>
+  <ul class="nb-cards">
+    <li style="--i:0;--bg:var(--card-1)"><a href="#"><span class="nb-tag">TOOL</span><h2 class="nb-card-title">alpha-tool</h2><p class="nb-card-text">A short description that is clamped to three lines when it gets long.</p><span class="nb-foot"><b>★ 128</b><span>2d ago</span></span></a></li>
+    <li style="--i:1;--bg:var(--card-2)"><a href="#"><span class="nb-tag">NOTE</span><h2 class="nb-card-title">beta-notes</h2><p class="nb-card-text">Another card with the next background color from the cycle.</p><span class="nb-foot"><b>★ 42</b><span>5d ago</span></span></a></li>
+    <li style="--i:2;--bg:var(--card-3)"><a href="#"><span class="nb-tag">TOOL</span><h2 class="nb-card-title">gamma</h2><p class="nb-card-text">Third card.</p><span class="nb-foot"><b>★ 7</b><span>3w ago</span></span></a></li>
+  </ul>
+</main>
+</body>
+</html>

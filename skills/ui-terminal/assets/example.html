@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal UI example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500&display=swap">
+<link rel="stylesheet" href="terminal.css">
+</head>
+<body>
+<main class="t-page">
+  <pre class="t-boot">my-site shell  v1.0
+Type to filter. Click a row to open it.</pre>
+  <p class="t-ps"><b>user@site</b>:<em>~</em>$ ls -l <span class="t-dim">--kind=</span>all</p>
+  <div class="t-ctl">
+    <div class="t-tabs" role="tablist"><button role="tab" aria-selected="true">all</button><button role="tab" aria-selected="false">tools</button><button role="tab" aria-selected="false">docs</button></div>
+    <label class="t-q"><input type="search" placeholder="…" aria-label="Search"></label>
+    <button class="t-sort">name</button>
+  </div>
+  <ul class="t-ls">
+    <li style="--i:0"><a href="#"><span class="t-perm">drwxr-xr-x</span><span class="t-num">128</span><span class="t-date">2d ago</span><span class="t-name">alpha-tool/</span><span class="t-desc">One-line description of the first item.</span></a></li>
+    <li style="--i:1"><a href="#"><span class="t-perm">-rw-r--r--</span><span class="t-num"> 42</span><span class="t-date">5d ago</span><span class="t-name">beta-notes</span><span class="t-desc">Another entry, truncated with an ellipsis when long.</span></a></li>
+    <li style="--i:2"><a href="#"><span class="t-perm">-rw-r--r--</span><span class="t-num">  7</span><span class="t-date">3w ago</span><span class="t-name">gamma</span><span class="t-desc">Third entry.</span></a></li>
+  </ul>
+  <p class="t-ps">user@site:~$ <i class="t-caret" aria-hidden="true"></i></p>
+</main>
+</body>
+</html>

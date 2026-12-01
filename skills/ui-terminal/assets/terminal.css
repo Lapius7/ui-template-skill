@@ -1,0 +1,82 @@
+/* Terminal UI — tokens + components (plain CSS, no framework).
+   Fonts: IBM Plex Mono (400/500). Add IBM Plex Sans JP as the CJK fallback when needed. */
+:root {
+  --background: #0a0e0b;
+  --surface: #0e1511;
+  --surface-muted: #12201a;
+  --foreground: #c3f7d3;
+  --text-secondary: #94c9a6;
+  --text-muted: #5f8f72;
+  --border: #245a3a;
+  --border-subtle: #1b3a29;
+  --border-strong: #3a8a5a;
+  --accent: #5cff8a;      /* phosphor green: prompt, focus, selected */
+  --info: #6cb4ff;        /* file / directory names */
+  --warn: #ffb454;        /* numbers, status, counts */
+  --row-hover: #12301f;
+  --glow: 0 0 8px rgb(92 255 138 / .6);
+  --font: "IBM Plex Mono", "IBM Plex Sans JP", ui-monospace, monospace;
+}
+html { background: var(--background) }
+*, *::before, *::after { box-sizing: border-box }
+body { margin: 0; min-height: 100dvh; background: var(--background); color: var(--foreground); font-family: var(--font); font-size: 14px; line-height: 1.7; -webkit-font-smoothing: antialiased }
+a { color: inherit; text-decoration: none }
+ul { list-style: none; margin: 0; padding: 0 }
+h1, h2, h3, p { margin: 0 }
+button, input { font: inherit; color: inherit }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+
+/* CRT scanlines: fixed overlay, never intercepts clicks */
+body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; background: repeating-linear-gradient(0deg, rgb(0 0 0 / .18) 0 1px, transparent 1px 3px); mix-blend-mode: multiply }
+
+.t-page { max-width: 68rem; margin: 0 auto; padding: 40px 24px 160px }
+.t-boot { margin: 0 0 24px; white-space: pre-wrap; font: inherit; color: var(--text-muted); text-wrap: pretty; animation: t-fade .4s ease both }
+.t-ps { margin: 16px 0; color: var(--foreground) }
+.t-ps b { color: var(--accent); font-weight: 500 }       /* user@host */
+.t-ps em { font-style: normal; color: var(--info) }      /* cwd */
+.t-dim { color: var(--text-muted) }
+
+/* blinking block caret (steps(1) = hard on/off) */
+.t-caret { display: inline-block; width: .55em; height: 1.05em; margin-left: 2px; vertical-align: -.15em; background: var(--accent); animation: t-blink 1s steps(1) infinite }
+@keyframes t-blink { 50% { opacity: 0 } }
+@keyframes t-fade { from { opacity: 0 } }
+@keyframes t-in { from { opacity: 0; transform: translateX(-8px) } }
+
+/* controls: [tab] [tab]  grep ____  --sort=name */
+.t-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-bottom: 20px }
+.t-tabs { display: flex; gap: 8px }
+.t-ctl button, .t-ctl input { height: 28px; padding: 0 4px; border: 0; background: transparent; line-height: 20px; cursor: pointer }
+.t-tabs button { color: var(--text-muted); transition: color .2s }
+.t-tabs button::before { content: "[" } .t-tabs button::after { content: "]" }
+.t-tabs button[aria-selected="true"] { color: var(--accent); text-shadow: var(--glow) }
+.t-q::before { content: "grep"; margin-right: 8px; color: var(--accent) }
+.t-q input { width: 16rem; border-bottom: 1px dashed var(--border); color: var(--foreground); cursor: text }
+.t-q input::placeholder { color: var(--text-muted) }
+.t-sort::before { content: "--sort="; color: var(--text-muted) }
+
+/* ls -l style list: perm / count / date / name / description */
+.t-ls a { display: grid; grid-template-columns: 11ch 4ch 8ch minmax(14ch, 26ch) minmax(0, 1fr); gap: 0 16px; align-items: baseline; padding: 4px 8px; margin: 0 -8px; white-space: nowrap; transition: background-color .15s }
+.t-ls li { animation: t-in .2s linear both; animation-delay: calc(.3s + var(--i, 0) * .07s) }   /* set style="--i:N" on each li */
+.t-ls a:hover, .t-ls a:focus-visible { background: var(--row-hover); box-shadow: inset 2px 0 var(--accent) }
+.t-perm, .t-date { color: var(--text-muted) }
+.t-num { color: var(--warn); text-align: right }
+.t-name { color: var(--info); font-weight: 500; overflow: hidden; text-overflow: ellipsis }
+.t-ls a:hover .t-name { color: var(--accent); text-shadow: var(--glow) }
+.t-desc { overflow: hidden; text-overflow: ellipsis; color: var(--text-secondary) }
+@media (max-width: 50rem) { .t-ls a { grid-template-columns: 4ch minmax(0, 1fr) } .t-perm, .t-date, .t-desc { display: none } }
+
+/* detail page: title bar, "# " heading, dashed cards, [ button ] */
+.t-bar { display: flex; justify-content: space-between; padding: 8px 12px; margin-bottom: 20px; border: 1px solid var(--border); color: var(--accent); background: var(--surface) }
+.t-title { font-weight: 500; letter-spacing: -.02em; font-size: clamp(1.8rem, 5vw, 3.2rem); line-height: 1.15 }
+.t-title::before { content: "# "; color: var(--text-muted) }
+.t-card { margin-bottom: 16px; padding: 20px; border: 1px dashed var(--border); background: var(--surface) }
+.t-card h2 { margin-bottom: 12px; font-size: 15px; line-height: 24px; font-weight: 600 }
+.t-card h2::before { content: "## "; color: var(--text-muted) }
+.t-btn { height: 40px; padding: 0 18px; display: inline-flex; align-items: center; border: 1px solid var(--accent); color: var(--accent); background: transparent; cursor: pointer; transition: background-color .2s, color .2s }
+.t-btn::before { content: "[ "; white-space: pre } .t-btn::after { content: " ]"; white-space: pre }
+.t-btn:hover { background: var(--accent); color: var(--background) }
+.t-kind { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; font-size: 12px; letter-spacing: .08em; border: 1px solid currentColor; color: var(--accent) }
+.t-cmd { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; border: 1px solid var(--border-subtle); background: var(--surface-muted) }
+.t-cmd code { flex: 1; min-width: 0; overflow-x: auto; overscroll-behavior: contain; white-space: nowrap; font-size: 12px; line-height: 24px }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important } }

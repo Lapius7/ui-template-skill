@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimal UI example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400&family=Inter:wght@300;400&display=swap">
+<link rel="stylesheet" href="minimal.css">
+</head>
+<body>
+<main class="mn-page">
+  <header>
+    <p class="mn-caption">Name / work</p>
+    <h1 class="mn-h1">Things I made</h1>
+  </header>
+  <div class="mn-ctl">
+    <div class="mn-tabs" role="tablist"><button role="tab" aria-selected="true">All</button><button role="tab" aria-selected="false">Tools</button><button role="tab" aria-selected="false">Notes</button></div>
+    <input type="search" placeholder="Search" aria-label="Search">
+  </div>
+  <ul class="mn-list">
+    <li style="--i:0"><a href="#"><span class="mn-name">alpha-tool</span><span class="mn-kind">tool</span></a><p><span>A short description that opens below the row on hover or focus.</span></p></li>
+    <li style="--i:1"><a href="#"><span class="mn-name">beta-notes</span><span class="mn-kind">note</span></a><p><span>Second description.</span></p></li>
+    <li style="--i:2"><a href="#"><span class="mn-name">gamma</span><span class="mn-kind">tool</span></a><p><span>Third description.</span></p></li>
+  </ul>
+  <p class="mn-foot">NAME</p>
+</main>
+</body>
+</html>

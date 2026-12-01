@@ -1,0 +1,74 @@
+/* Neo-Brutalism UI — tokens + components (plain CSS).
+   Fonts: Space Grotesk (display, 700), M PLUS Rounded 1c (400 body / 700 bold, covers Japanese). */
+:root {
+  --background: #e8e0ff;
+  --surface: #fff;
+  --surface-muted: #f4f0ff;
+  --ink: #14111f;           /* text, every border, every shadow */
+  --text-secondary: #2f2a45;
+  --text-muted: #5b5473;
+  --pink: #ff4f8b;
+  --mint: #6ee7b7;
+  --yellow: #ffd23f;
+  --orange: #ff9f1c;
+  --card-1: #ffd6e7; --card-2: #c6f0dc; --card-3: #ffe28a; --card-4: #cfd8ff; --card-5: #ffc9a8;
+  --pop: cubic-bezier(.34, 1.56, .64, 1);   /* overshoot easing for transform / box-shadow */
+  --font: "M PLUS Rounded 1c", "Space Grotesk", sans-serif;
+  --font-display: "Space Grotesk", "M PLUS Rounded 1c", sans-serif;
+}
+html { background: var(--background) }
+*, *::before, *::after { box-sizing: border-box }
+body { margin: 0; min-height: 100dvh; background: var(--background); color: var(--ink); font-family: var(--font); font-weight: 400; font-size: 15px; line-height: 1.8; -webkit-font-smoothing: antialiased }
+a { color: inherit; text-decoration: none }
+ul { list-style: none; margin: 0; padding: 0 }
+h1, h2, p { margin: 0 }
+button, input { font: inherit; color: inherit }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+
+.nb-page { max-width: 76rem; margin: 0 auto; padding: 48px 24px 160px }
+
+/* hero */
+.nb-pill { display: inline-flex; height: 36px; align-items: center; padding: 0 16px; border: 3px solid var(--ink); border-radius: 999px; background: var(--yellow); box-shadow: 4px 4px var(--ink); font-weight: 700; font-size: 14px; line-height: 20px; transform: rotate(-3deg); animation: nb-pill .5s var(--pop) both }
+.nb-h1 { margin: 24px 0 16px; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 8vw, 6rem); line-height: 1.2; letter-spacing: -.02em }
+.nb-h1 > span, .nb-h1 mark > span { display: inline-block; animation: nb-rise .55s var(--pop) both }
+.nb-h1 mark { display: inline-block; padding: 0 .15em; margin: 0 .06em; background: var(--pink); color: var(--ink); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px var(--ink); transform: rotate(-2deg) }
+.nb-h1 mark.b { background: var(--mint); transform: rotate(2deg) }
+.nb-lead { max-width: 40rem; margin-bottom: 32px; font-weight: 700; color: var(--text-secondary) }
+@keyframes nb-pill { from { transform: rotate(-6deg) scale(0) } }
+@keyframes nb-rise { from { opacity: 0; transform: translateY(40px) } }
+
+/* controls */
+.nb-ctl { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px }
+.nb-btn, .nb-tab, .nb-ctl input {
+  height: 44px; padding: 0 18px; display: inline-flex; align-items: center; border: 3px solid var(--ink); border-radius: 12px;
+  background: var(--surface); font-weight: 700; font-size: 14px; box-shadow: 3px 3px var(--ink); cursor: pointer;
+  transition: transform .2s var(--pop), box-shadow .2s var(--pop), background-color .2s }
+.nb-ctl input { padding: 0 16px; width: min(100%, 18rem); cursor: text; font-weight: 700 }
+.nb-tab[aria-selected="true"] { background: var(--yellow); transform: translate(2px, 2px); box-shadow: 1px 1px var(--ink) }
+.nb-tab:hover:not([aria-selected="true"]) { transform: translate(-1px, -1px); box-shadow: 5px 5px var(--ink) }
+.nb-btn { height: 46px; border-radius: 14px; box-shadow: 4px 4px var(--ink) }
+.nb-btn.pri { background: var(--pink) }
+.nb-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px var(--ink) }
+.nb-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px var(--ink) }
+
+/* cards: give each li style="--i:N; --bg: var(--card-K)" (K cycles 1..5) */
+.nb-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(18.5rem, 1fr)); gap: 28px }
+.nb-cards li { display: flex; animation: nb-card .5s var(--pop) both; animation-delay: calc(.2s + min(var(--i, 0), 8) * .05s) }
+.nb-cards li:nth-child(even) { animation-name: nb-card-r }
+.nb-cards a { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 3px solid var(--ink); border-radius: 22px; background: var(--bg, var(--surface)); box-shadow: 7px 7px var(--ink); transition: transform .25s var(--pop), box-shadow .25s var(--pop) }
+.nb-cards a:hover { transform: translate(-4px, -4px) rotate(-.6deg); box-shadow: 11px 11px var(--ink) }
+.nb-cards a:active { transform: translate(4px, 4px); box-shadow: 2px 2px var(--ink) }
+.nb-tag { align-self: flex-start; height: 26px; display: inline-flex; align-items: center; padding: 0 10px; border: 2px solid var(--ink); border-radius: 999px; background: var(--surface); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .06em }
+.nb-card-title { font-family: var(--font-display); font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; overflow-wrap: anywhere }
+.nb-card-text { flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; line-height: 1.7; color: var(--text-secondary) }
+.nb-foot { display: flex; justify-content: space-between; font-size: 13px; line-height: 20px; font-weight: 700 }
+@keyframes nb-card { from { opacity: 0; transform: scale(.6) rotate(-4deg) } }
+@keyframes nb-card-r { from { opacity: 0; transform: scale(.6) rotate(4deg) } }
+
+/* panels (detail pages) */
+.nb-panel { margin-bottom: 16px; padding: 20px; border: 3px solid var(--ink); border-radius: 20px; background: var(--surface); box-shadow: 6px 6px var(--ink) }
+.nb-code { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; border: 3px solid var(--ink); border-radius: 12px; background: var(--surface) }
+.nb-code code { flex: 1; min-width: 0; overflow-x: auto; overscroll-behavior: contain; white-space: nowrap; font: 12px/24px ui-monospace, monospace }
+.nb-copy { height: 32px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 8px; background: var(--yellow); font-weight: 700; font-size: 12px; cursor: pointer }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important } }

@@ -1,0 +1,64 @@
+/* Minimal UI — tokens + components (plain CSS).
+   Fonts: Zen Kaku Gothic New 300/400 (Japanese + Latin), Inter as the Latin fallback. */
+:root {
+  --background: #fff;
+  --surface-muted: #f6f6f6;
+  --foreground: #151515;
+  --text-secondary: #555;
+  --text-muted: #9a9a9a;
+  --border: #d9d9d9;
+  --border-subtle: #ececec;
+  --ease: cubic-bezier(.16, 1, .3, 1);   /* long, soft deceleration for everything */
+  --font: "Zen Kaku Gothic New", "Inter", sans-serif;
+}
+html { background: var(--background) }
+*, *::before, *::after { box-sizing: border-box }
+body { margin: 0; min-height: 100dvh; background: var(--background); color: var(--foreground); font-family: var(--font); font-weight: 300; font-size: 15px; line-height: 2; -webkit-font-smoothing: antialiased }
+a { color: inherit; text-decoration: none }
+ul { list-style: none; margin: 0; padding: 0 }
+h1, h2, p { margin: 0 }
+button, input { font: inherit; color: inherit }
+:focus-visible { outline: 1px solid var(--foreground); outline-offset: 4px }
+
+.mn-page { max-width: 44rem; margin: 0 auto; padding: 22vh 24px 200px }
+
+/* header: tiny spaced caption + light large title, both fade in (title also unblurs) */
+.mn-caption { margin-bottom: 20px; font-size: 12px; line-height: 20px; letter-spacing: .3em; color: var(--text-muted); animation: mn-fade 1.6s both }
+.mn-h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.4; font-weight: 300; letter-spacing: .08em; animation: mn-unblur 1.6s var(--ease) .2s both }
+@keyframes mn-fade { from { opacity: 0 } }
+@keyframes mn-unblur { from { opacity: 0; filter: blur(14px) } }
+
+/* controls: text only, selected = 1px underline */
+.mn-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin: 72px 0 32px }
+.mn-ctl button, .mn-ctl input { height: 32px; padding: 0; border: 0; background: transparent; font-weight: 300; font-size: 13px; letter-spacing: .08em; cursor: pointer }
+.mn-tabs { display: flex; gap: 24px }
+.mn-tabs button { color: var(--text-muted); transition: color .3s }
+.mn-tabs button[aria-selected="true"] { color: var(--foreground); box-shadow: 0 1px var(--foreground) }
+.mn-ctl input { width: 11rem; border-bottom: 1px solid var(--border); cursor: text; transition: border-color .3s }
+.mn-ctl input::placeholder { color: var(--text-muted) }
+.mn-ctl input:focus { outline: 0; border-bottom-color: var(--foreground) }
+
+/* list: hairlines only. Description opens on hover/focus (grid-template-rows 0fr -> 1fr) */
+.mn-list li { position: relative; animation: mn-rise 1.1s var(--ease) both; animation-delay: calc(.5s + min(var(--i, 0), 8) * .09s) }   /* style="--i:N" */
+@keyframes mn-rise { from { opacity: 0; transform: translateY(12px); filter: blur(8px) } }
+.mn-list a { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 20px 0; border-top: 1px solid var(--border-subtle); transition: padding .5s var(--ease), color .3s }
+.mn-list li:last-child a { border-bottom: 1px solid var(--border-subtle) }
+.mn-name { font-size: 20px; line-height: 32px; letter-spacing: .04em; overflow-wrap: anywhere }
+.mn-kind { flex: none; font-size: 11px; line-height: 16px; letter-spacing: .24em; color: var(--text-muted) }
+.mn-list li > p { display: grid; grid-template-rows: 0fr; opacity: 0; color: var(--text-secondary); font-size: 13px; line-height: 2; transition: grid-template-rows .6s var(--ease), opacity .4s }
+.mn-list li > p > span { overflow: hidden; display: block }
+.mn-list li:hover > p, .mn-list li:focus-within > p { grid-template-rows: 1fr; opacity: 1; padding-bottom: 20px }
+.mn-list li:hover a, .mn-list li:focus-within a { padding-left: 14px }
+
+/* detail pages */
+.mn-detail { max-width: 44rem; margin: 0 auto; padding: 14vh 24px 160px }
+.mn-title { font-weight: 300; font-size: clamp(2rem, 6vw, 3.4rem); letter-spacing: .06em; line-height: 1.3 }
+.mn-link { display: inline-block; height: 32px; padding: 0 2px; border-bottom: 1px solid var(--foreground); font-weight: 300; letter-spacing: .1em; transition: letter-spacing .4s var(--ease) }
+.mn-link:hover { letter-spacing: .2em }
+.mn-section { padding: 24px 0 8px; border-top: 1px solid var(--border-subtle) }
+.mn-section h2 { font-weight: 400; font-size: 15px; letter-spacing: .1em }
+.mn-code { padding: 6px 12px; background: var(--surface-muted); font: 12px/24px ui-monospace, monospace; overflow-x: auto; overscroll-behavior: contain }
+
+.mn-foot { margin-top: 120px; opacity: .25; font-size: 12px; letter-spacing: .3em }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important } }
